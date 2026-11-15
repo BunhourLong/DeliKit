@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Delikit: one ticket, one cook">
+  <rect width="1200" height="420" rx="28" fill="#FFF1D6"/>
+  <g transform="translate(40 30) scale(0.703125)">
+  <defs>
+    <clipPath id="badge"><circle cx="256" cy="256" r="218"/></clipPath>
+  </defs>
+  <!-- badge -->
+  <circle cx="256" cy="256" r="244" fill="#2B2420"/>
+  <circle cx="256" cy="256" r="234" fill="#D8392B"/>
+  <circle cx="256" cy="256" r="218" fill="#FFF1D6"/>
+  <g clip-path="url(#badge)" stroke="#2B2420" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- awning -->
+    <g stroke-width="6">
+      <path d="M39 20h62v58a31 31 0 0 1-62 0z" fill="#D8392B"/>
+      <path d="M101 20h62v58a31 31 0 0 1-62 0z" fill="#FFFDF7"/>
+      <path d="M163 20h62v58a31 31 0 0 1-62 0z" fill="#D8392B"/>
+      <path d="M225 20h62v58a31 31 0 0 1-62 0z" fill="#FFFDF7"/>
+      <path d="M287 20h62v58a31 31 0 0 1-62 0z" fill="#D8392B"/>
+      <path d="M349 20h62v58a31 31 0 0 1-62 0z" fill="#FFFDF7"/>
+      <path d="M411 20h62v58a31 31 0 0 1-62 0z" fill="#D8392B"/>
+    </g>
+    <g transform="translate(0 18)">
+      <!-- raised arm (behind the body) -->
+      <path d="M352 440Q446 408 410 296" fill="none" stroke-width="68"/>
+      <path d="M352 440Q446 408 410 296" fill="none" stroke="#2F6F4E" stroke-width="54"/>
+      <!-- body -->
+      <path d="M58 540Q52 388 160 366Q256 346 352 366Q460 388 454 540Z" fill="#2F6F4E"/>
+      <!-- apron -->
+      <path d="M190 362L176 540H336L322 362Q256 388 190 362Z" fill="#FFFDF7"/>
+      <path d="M220 438h72v44q-36 16-72 0z" fill="#FFFDF7"/>
+      <!-- head -->
+      <circle cx="157" cy="246" r="17" fill="#F2C6A0"/>
+      <circle cx="355" cy="246" r="17" fill="#F2C6A0"/>
+      <path d="M154 238Q144 304 192 340Q256 378 320 340Q368 304 358 238Q352 148 256 148Q160 148 154 238Z" fill="#F2C6A0"/>
+      <!-- hair under the cap -->
+      <path d="M164 214Q158 190 174 178L184 204ZM348 214Q354 190 338 178L328 204Z" fill="#5A3A22"/>
+      <!-- cheeks -->
+      <g stroke="none" fill="#EE8F7A" opacity=".55"><circle cx="196" cy="278" r="20"/><circle cx="316" cy="278" r="20"/></g>
+      <!-- eyes and brows -->
+      <g stroke="none" fill="#2B2420"><circle cx="218" cy="240" r="9"/><circle cx="294" cy="240" r="9"/></g>
+      <g stroke="none" fill="#FFFDF7"><circle cx="221" cy="237" r="3"/><circle cx="297" cy="237" r="3"/></g>
+      <path d="M198 216Q216 202 236 214M276 214Q296 202 314 216" fill="none" stroke-width="8"/>
+      <!-- smile, chin -->
+      <path d="M228 316Q256 338 284 316" fill="#FFFDF7"/>
+      <path d="M218 348Q256 368 294 348" fill="none" stroke="#D99F78" stroke-width="5"/>
+      <!-- moustache and nose -->
+      <path d="M256 286C236 276 204 282 188 306C212 320 244 314 256 298C268 314 300 320 324 306C308 282 276 276 256 286Z" fill="#5A3A22"/>
+      <ellipse cx="256" cy="270" rx="17" ry="13" fill="#EBAF86"/>
+      <!-- paper cap -->
+      <path d="M158 190L180 114Q256 90 332 114L354 190Q256 166 158 190Z" fill="#FFFDF7"/>
+      <path d="M158 190Q256 166 354 190L348 168Q256 144 164 168Z" fill="#D8392B"/>
+      <!-- pencil behind the ear -->
+      <g transform="rotate(-28 148 214)"><path d="M142 172h12v62l-6 14l-6-14z" fill="#F2B632"/><path d="M142 172h12v12h-12z" fill="#EE8F7A"/></g>
+      <!-- ticket and hand -->
+      <g transform="rotate(9 392 196)">
+        <rect x="352" y="140" width="80" height="112" rx="8" fill="#FFFDF7"/>
+        <path d="M352 166v-18a8 8 0 0 1 8-8h64a8 8 0 0 1 8 8v18z" fill="#F2B632"/>
+        <text x="392" y="216" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="42" fill="#2B2420" stroke="none">#1</text>
+      </g>
+      <circle cx="404" cy="278" r="29" fill="#F2C6A0"/>
+      <ellipse cx="384" cy="254" rx="15" ry="10" transform="rotate(-35 384 254)" fill="#F2C6A0"/>
+    </g>
+  </g>
+</g>
+  <g font-family="'Arial Rounded MT Bold','Helvetica Neue',Helvetica,Arial,sans-serif" fill="#2B2420">
+    <text x="450" y="200" font-size="150" font-weight="800" letter-spacing="-3">Deli<tspan fill="#D8392B">kit</tspan></text>
+    <text x="456" y="272" font-size="44" font-weight="700">One ticket, one cook.</text>
+    <text x="456" y="326" font-size="25" fill="#5A4A40">Hand each task to one worker. Check the result yourself.</text>
+  </g>
+</svg>
