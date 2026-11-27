@@ -1,114 +1,128 @@
 ---
 name: delikit
-description: Use when the user asks for Delikit, wants coding work delegated to subagents or run in parallel, asks to run, continue or split a project task or plan ("run-task", "next task", "work through the plan"), or wants a project set up for this workflow ("delikit init").
-argument-hint: "[run-task <task> | split <task> | resume | init]"
+description: Use when the user asks for Delikit, wants coding work delegated to subagents or run in parallel, asks to run, continue or split a project task or plan ("run-task", "next task", "work through the plan"), or wants a project or global routing set up for this workflow ("delikit init").
+argument-hint: "[run-task [task...] | split <task> | resume | init [--global]] [--tier low|med|high] [--review|--no-review] [--dry-run]"
 ---
 
 # Delikit
 
-Take a project task or plan to done with the fewest agents: one writer does a
-whole task and the main session checks it. In this skill's own tests a writer
-working alone passed as many hidden tests as a writer wrapped in a challenger, a
-reviewer and repair rounds, in about a quarter of the time. So every extra agent
-needs a reason that the user or the project gives.
+Take a task or plan to done with the fewest agents: one writer completes a task
+and the main session checks it. Extra challengers and repair loops matched solo
+pass rates at 4–5x runtime in tests, so extra agents need an explicit rule or
+user reason.
 
-The user's instructions and the project's rules take precedence over this skill.
+**Precedence:** prompt/flags > project rules (`.claude/run-task.md`,
+`AGENTS.md`, `CLAUDE.md`) > `~/.agents/routing.md` > this skill.
 
 ## Ask first
 
-- **Which model writes, and which reviews?** Ask only when neither the user nor
-  the project routes that role; ask once, and only for roles this job uses.
-  Offer the session's own model, models the user names, or your recommendation
-  from the host's model list. Default if unanswered: none; wait before
-  dispatching. Changes: step 3.
-- **A rule the task leaves open that changes behaviour.** Default if unanswered:
-  the most literal reading of the task, stated in the final report. Changes: the
-  writer's brief.
+- **Unrouted role this job uses** (missing from prompt, project files, and
+  `~/.agents/routing.md`). Ask once, offering the session model, user-named
+  models, or host-listed models. Default: wait. Changes: step 3.
+- **Open rule changing behaviour.** Default: literal reading, stated in the
+  report. Changes: writer brief.
 
-Ask nothing the project files answer.
+Ask nothing project or global files answer.
 
 ## Discover
 
-Read `AGENTS.md`, `CLAUDE.md` and the files they point to, and
-`.claude/run-task.md` when it exists. Find the task, plan, state and notes
-files; the gates (test, lint, typecheck, build); model routing; required
-reviews; what the project calls high risk; the Git policy. Read the sections
-that apply, not whole plans. Create or change no configuration to discover it.
-A project with none of this still works: the task comes from the user and the
-gates from the repository. For `init`, `split` and `resume` read
-[references/run-task.md](references/run-task.md).
+Read `AGENTS.md`, `CLAUDE.md` and cited files, `.claude/run-task.md` if
+present, and `~/.agents/routing.md` if present and external reads are allowed.
+Find task/plan/state/notes files, gates (test, lint, typecheck, build), routing
+and tiers, required reviews, high-risk areas, and Git policy. Read applicable
+sections only; edit no config. Projects without config use the task and repo
+checks. See [references/run-task.md](references/run-task.md) (`init`, `split`,
+`resume`) and [references/execution.md](references/execution.md) (dispatch,
+briefs).
+
+## Options
+
+- `--tier low|med|high` — select tier (default: label → high-risk list → `medium`).
+- `--review` / `--no-review` — force or skip Step 6 review.
+- `--writer <model|self>` / `--reviewer <model>` — override model (`self`: main session).
+- `--dry-run` — print Discover/Scope/Route dispatch plan and stop.
+- `--max-workers <N>` — cap parallel writers (`1`: sequential).
+- `--worktree` / `--shared` — override writer checkout isolation.
+- `--fresh` / `--reuse` — fresh writer, or reuse warm writer on same model/files.
 
 ## Steps
 
-1. **Scope.** Load the task the user named, else the next unblocked task in the
-   project's plan or state file. Record the Git state, including changes and
-   untracked files already there. Check: you can state the outcome, the files it
-   touches and the gates that prove it.
-2. **Choose workers.** One writer per task, given the whole task. Several tasks
-   run at once only when they share no files and no undecided interface. Do
-   trivial work (documentation, configuration, a rename, one obvious line) in
-   the main session, and do all of it there when the routed writer is the
-   session's own model. Add no scout, challenger, case-list pass or second
-   reviewer. Check: every worker has one task and files no other worker owns.
-3. **Route.** Use the user's assignments and the project's routing as written,
-   options included. Fill a gap by asking (see "Ask first") before the first
-   worker starts. Confirm the host can run each model; report an unavailable
-   model, never replace it. Check: every worker has a provider, model and
-   options.
+1. **Scope.** Load named task(s), else next unblocked task. Record starting
+   `HEAD` SHA and `git status` (modified and untracked files). Check: outcome,
+   touched files, tier (if tiered), and gates are known.
+2. **Choose workers.** One writer per task, given the whole task. Parallelize
+   (within `--max-workers` and host limits) only disjoint tasks with settled
+   interfaces. Keep trivial edits (docs, small non-risky config, renames,
+   1-liners) in the main session, plus single tasks when `--writer self` or the
+   routed writer equals the session model and isolation isn't needed. Add no
+   speculative scout, challenger, case list, or second reviewer; use a routed
+   lookup worker only when large search/triage would bloat main context.
+   **Writer context:** start fresh for unrelated/parallel tasks, tier/model
+   switches, or noisy threads; reuse a warm writer (if supported, or `--reuse`)
+   only for sequential follow-ups/repairs on the same model and files/subsystem.
+   Check: each worker owns one task and disjoint files.
+3. **Route.** Resolve roles/options via prompt/flags → project overrides
+   (`.claude/run-task.md` or project instructions) → `~/.agents/routing.md`.
+   Resolve tiers via `--tier` → label → high-risk list (`high`) → `medium` (or
+   routing's default). Ask for gaps before dispatch. Verify host capability;
+   honor only explicitly authorized fallbacks (e.g. offline local hosts), else
+   report unavailable models without substituting. If `--dry-run`, print the
+   dispatch plan and stop. Check: every worker has a verified provider, model,
+   and options.
 4. **Dispatch** with the host's native subagent tool, never a shell launcher
-   ([references/execution.md](references/execution.md)). If the project mandates
-   a launcher script, say so and ask. Each brief stands alone: the task text or
-   its path, the project rules that apply, the files the worker owns, and the
-   instruction to complete the task fully with tests, run the gates, and report
-   changed files, each check with its result, and anything it is unsure of. For
-   a bug, reproduce it first and put the reproduction in the brief. No secrets.
-   Writers sharing a checkout own disjoint files; otherwise give each an
-   isolated checkout. Check: each worker is running, or reported as unstartable.
-5. **Check the result yourself.** Read the whole diff, new files included,
-   against the task, not against the worker's summary. Run the gates after the
-   last change. Send a defect back to the same writer with the failing input. A
-   gate that cannot run is not a pass. Check: you saw every gate pass.
-6. **Review only where the user's or the project's instructions require it, or
-   the task is on the project's high-risk list.** Do not infer risk from the
-   subject of a task. Where a review is required, start one reviewer with fresh
-   context on the routed reviewer model and give it the task text and the
-   complete frozen diff. Reproduce a finding before acting on it; a confirmed
-   defect gets a regression test and a fix from the writer. Review again only
-   when the instructions require it. Stop after the project's repair limit,
-   else two failed repair rounds, and report the blocker. Check: every finding
-   is fixed, or reported with the reason it was not; or the report says no
-   review was required.
-7. **Close.** Update the project's task, state and notes files as it prescribes.
-   Follow its Git policy: never stage unrelated changes, and commit or push only
-   when authorized. Stop after the task or plan the user asked for. Check: the
-   state file names the next task, or the project has no state file.
+   ([references/execution.md](references/execution.md)); if a project mandates a
+   script, report and ask. Prefer worktrees for parallel writers; in shared
+   checkouts, assign disjoint files and focused checks, saving full gates for
+   the main session. Each brief stands alone (no inherited history or global
+   rules): task, constraints, owned files (stop/report if unowned files are
+   needed), no subagent spawning, no deleting/weakening existing tests without
+   cause, bug reproduction, checks, compact return, no secrets. Check: workers
+   are running or reported unstartable.
+5. **Check the result yourself.** Integrate worktrees if isolated. Read the full
+   diff vs Step 1 baseline, new files included, against the task (not the
+   worker's summary). Reject deleted tests or weakened assertions without cause.
+   Run all gates after the final edit (unrunnable is not a pass). Fix trivial
+   1-line defects directly and re-run gates; send larger defects to the writer
+   (warm session if supported, else fresh writer on that model with diff and
+   failing input). Check: every gate passed after the final edit.
+6. **Review only when required** — by `--review`, user/global/project rules, or
+   the high-risk list (skip if `--no-review`). Never infer review from subject
+   alone (tier selection is separate unless routing requires reviewing that
+   tier). Start **one fresh-context reviewer** (never reuse a thread) on the
+   routed reviewer model with task text and complete frozen diff, including new
+   files. Verify findings against code (reproducing runtime defects) before
+   acting; confirmed defects get a regression test and writer fix. Re-review
+   only if required. Stop after the project's repair limit, else two failed
+   rounds, and report blockers. Check: findings resolved or justified, or
+   review skipped/not required.
+7. **Close.** Update task, state, and notes files per project rules. Follow Git
+   policy (never stage unrelated changes; commit/push only when authorized),
+   then stop. Check: state reflects completion and next task, or none exists.
 
 ## Verify
 
-The gates' output after the final change, seen by the main session, and a Git
-status showing only the task's files beside what was there at step 1. Report the
-changed files, each worker's role and model, each check with its result,
-readings you took where the task was open, and anything unverified.
+Gate outputs observed after the final edit and `git status` vs Step 1 baseline
+showing only task files. Report changed files, each worker's role/tier/model
+(and whether reused), check results, open-rule readings, and unverified items.
 
 ## Common mistakes
 
-- Adding a challenger, a case list or a second reviewer "to be safe" → that is
-  the set-up that scored the same and took four to five times as long.
-- Splitting one task between writers → one writer per task; split only between
-  tasks that share no files.
-- Reviewing and re-reviewing every task → one review of the complete diff, only
-  where step 6 requires it.
-- Calling a task risky because of its subject (money, data, parsing) when the
-  project does not list it → no review; routing a reviewer model is not a
-  requirement to review.
-- Accepting a worker's "all tests pass" → run the gates yourself.
-- Switching models when one hits a limit → report it and ask.
-- Writing configuration while discovering → only `init` writes it, after the
-  user agrees.
+- Adding challengers, case lists, or second reviewers → 4–5x time, same score.
+- Splitting one task across writers → one writer per task; parallelize disjoint
+  tasks only.
+- Inferring review from subject → review only when required; routing a reviewer
+  is not a mandate.
+- Omitting new files from review diffs → pass untracked files with `git diff`.
+- Reusing threads for reviews or unrelated tasks → reviews stay fresh; writer
+  reuse is only for related follow-ups.
+- Trusting "all tests pass" or weakened tests → inspect test diffs and run
+  gates yourself.
+- Silently swapping models on outages/limits → authorized fallbacks only; else
+  report and ask.
+- Editing config in Discover → only `init` writes config, after approval.
 
 ## Sources
 
-Two tests of this skill against one model working alone, in the skill's
-repository under `experiment/pilot/RESULTS.md` and `experiment/hard/RESULTS.md`.
-Last verified: 2026-11-14 on T3 Code with OpenCode workers. Scenarios:
-[tests/scenarios.md](tests/scenarios.md).
+Two tests against solo work in `experiment/pilot/RESULTS.md` and
+`experiment/hard/RESULTS.md`. Last verified: 2026-11-14 on T3 Code with
+OpenCode workers. Scenarios: [tests/scenarios.md](tests/scenarios.md).
