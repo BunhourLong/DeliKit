@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="Delikit workflow: main agent scopes and routes tasks to parallel isolated workers, then checks the full diff, runs gates, and closes each task.">
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @keyframes ticketFlow {
+      0%, 3%   { transform: translateX(0px); opacity: 0; }
+      8%       { transform: translateX(4px); opacity: 1; }
+      24%      { transform: translateX(42px); opacity: 1; }
+      29%, 100%{ transform: translateX(48px); opacity: 0; }
+    }
+
+    @keyframes progressSweep1 {
+      0%, 22%  { stroke-dashoffset: 192; opacity: 0.25; }
+      25%      { stroke-dashoffset: 192; opacity: 1; }
+      54%, 92% { stroke-dashoffset: 0; opacity: 1; }
+      97%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    @keyframes progressSweep2 {
+      0%, 26%  { stroke-dashoffset: 192; opacity: 0.25; }
+      29%      { stroke-dashoffset: 192; opacity: 1; }
+      58%, 92% { stroke-dashoffset: 0; opacity: 1; }
+      97%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    @keyframes checkPop1 {
+      0%, 52%  { opacity: 0; transform: scale(0.75); }
+      57%, 91% { opacity: 1; transform: scale(1); }
+      97%, 100%{ opacity: 0; transform: scale(0.85); }
+    }
+
+    @keyframes checkPop2 {
+      0%, 56%  { opacity: 0; transform: scale(0.75); }
+      61%, 91% { opacity: 1; transform: scale(1); }
+      97%, 100%{ opacity: 0; transform: scale(0.85); }
+    }
+
+    @keyframes diffFlow {
+      0%, 55%  { transform: translateX(0px); opacity: 0; }
+      60%      { transform: translateX(4px); opacity: 1; }
+      72%      { transform: translateX(38px); opacity: 1; }
+      77%, 100%{ transform: translateX(44px); opacity: 0; }
+    }
+
+    @keyframes rowCheck1 {
+      0%, 64%  { opacity: 0; }
+      68%, 92% { opacity: 1; }
+      97%, 100%{ opacity: 0; }
+    }
+    @keyframes rowCheck2 {
+      0%, 69%  { opacity: 0; }
+      73%, 92% { opacity: 1; }
+      97%, 100%{ opacity: 0; }
+    }
+    @keyframes rowCheck3 {
+      0%, 74%  { opacity: 0; }
+      78%, 92% { opacity: 1; }
+      97%, 100%{ opacity: 0; }
+    }
+    @keyframes rowCheck4 {
+      0%, 79%  { opacity: 0; }
+      83%, 92% { opacity: 1; }
+      97%, 100%{ opacity: 0; }
+    }
+
+    @keyframes verifiedStamp {
+      0%, 82%  { opacity: 0; }
+      86%, 94% { opacity: 1; }
+      98%, 100%{ opacity: 0; }
+    }
+
+    .ticket-token { animation: ticketFlow 9s ease-in-out infinite; }
+    .prog-1 { animation: progressSweep1 9s ease-out infinite; }
+    .prog-2 { animation: progressSweep2 9s ease-out infinite; }
+    .badge-1 { animation: checkPop1 9s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .badge-2 { animation: checkPop2 9s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .diff-token { animation: diffFlow 9s ease-in-out infinite; }
+    .rc-1 { animation: rowCheck1 9s ease-out infinite; }
+    .rc-2 { animation: rowCheck2 9s ease-out infinite; }
+    .rc-3 { animation: rowCheck3 9s ease-out infinite; }
+    .rc-4 { animation: rowCheck4 9s ease-out infinite; }
+    .verified-active { animation: verifiedStamp 9s ease-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticket-token, .diff-token {
+        animation: none;
+        transform: translateX(22px);
+        opacity: 1;
+      }
+      .prog-1, .prog-2 {
+        animation: none;
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      .badge-1, .badge-2, .rc-1, .rc-2, .rc-3, .rc-4, .verified-active {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="960" height="360" rx="24"/>
+    </clipPath>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#5A4A40"/>
+    </marker>
+  </defs>
+
+  <g clip-path="url(#card-clip)">
+    <!-- Cream card canvas -->
+    <rect width="960" height="360" fill="#FFF1D6"/>
+
+    <!-- Top scalloped deli awning accent (12px) -->
+    <g stroke="#2B2420" stroke-width="1.5">
+      <path d="M0 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M40 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+      <path d="M80 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M120 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+      <path d="M160 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M200 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+      <path d="M240 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M280 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+      <path d="M320 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M360 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+      <path d="M400 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M440 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+      <path d="M480 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M520 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+      <path d="M560 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M600 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+      <path d="M640 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M680 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+      <path d="M720 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M760 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+      <path d="M800 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M840 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+      <path d="M880 0h40v7a20 5 0 0 1-40 0z" fill="#D8392B"/>
+      <path d="M920 0h40v7a20 5 0 0 1-40 0z" fill="#FFFDF7"/>
+    </g>
+
+    <!-- COLUMN 1: MAIN AGENT (Scope & Route) -->
+    <g>
+      <rect x="32" y="42" width="232" height="266" rx="14" fill="#FFFDF7" stroke="#2B2420" stroke-width="2"/>
+      <path d="M32 56 a14 14 0 0 1 14 -14 h204 a14 14 0 0 1 14 14 v24 h-232 z" fill="#2B2420"/>
+      <text x="46" y="66" class="sans" font-size="11" font-weight="800" letter-spacing="0.6" fill="#FFFDF7">MAIN AGENT</text>
+      <rect x="158" y="51" width="94" height="20" rx="10" fill="#F2B632"/>
+      <text x="205" y="65" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#2B2420">Scope &amp; Route</text>
+
+      <!-- Config chips -->
+      <rect x="46" y="92" width="96" height="24" rx="6" fill="#FFF1D6" stroke="#D9C39E" stroke-width="1.5"/>
+      <text x="94" y="108" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#2B2420">PLAN.md</text>
+      <rect x="150" y="92" width="100" height="24" rx="6" fill="#FFF1D6" stroke="#D9C39E" stroke-width="1.5"/>
+      <text x="200" y="108" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#2B2420">routing.md</text>
+
+      <!-- Ticket #1 -->
+      <rect x="46" y="128" width="204" height="54" rx="8" fill="#FFFDF7" stroke="#2B2420" stroke-width="1.5"/>
+      <path d="M46 136 a8 8 0 0 1 8 -8 h188 a8 8 0 0 1 8 8 v10 h-204 z" fill="#F2B632"/>
+      <line x1="46" y1="146" x2="250" y2="146" stroke="#2B2420" stroke-width="1"/>
+      <text x="56" y="141" class="sans" font-size="9.5" font-weight="800" fill="#2B2420">TICKET #1</text>
+      <text x="240" y="141" text-anchor="end" class="sans" font-size="9.5" font-weight="800" fill="#D8392B">HIGH</text>
+      <text x="56" y="169" class="sans" font-size="12" font-weight="700" fill="#2B2420">#1 auth fix · high</text>
+
+      <!-- Ticket #2 -->
+      <rect x="46" y="192" width="204" height="54" rx="8" fill="#FFFDF7" stroke="#2B2420" stroke-width="1.5"/>
+      <path d="M46 200 a8 8 0 0 1 8 -8 h188 a8 8 0 0 1 8 8 v10 h-204 z" fill="#F2B632"/>
+      <line x1="46" y1="210" x2="250" y2="210" stroke="#2B2420" stroke-width="1"/>
+      <text x="56" y="205" class="sans" font-size="9.5" font-weight="800" fill="#2B2420">TICKET #2</text>
+      <text x="240" y="205" text-anchor="end" class="sans" font-size="9.5" font-weight="800" fill="#2F6F4E">MED</text>
+      <text x="56" y="233" class="sans" font-size="12" font-weight="700" fill="#2B2420">#2 billing · med</text>
+
+      <!-- Trivial stay-here footer -->
+      <rect x="46" y="258" width="204" height="36" rx="8" fill="#FFF1D6" fill-opacity="0.6" stroke="#5A4A40" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="148" y="280" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#5A4A40">1-line edit → stays here</text>
+    </g>
+
+    <!-- CONNECTORS 1 -> 2 -->
+    <g>
+      <line x1="264" y1="105" x2="342" y2="105" stroke="#5A4A40" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow-ink)"/>
+      <line x1="264" y1="241" x2="342" y2="241" stroke="#5A4A40" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow-ink)"/>
+
+      <g class="ticket-token">
+        <rect x="266" y="95" width="34" height="20" rx="5" fill="#F2B632" stroke="#2B2420" stroke-width="1.5"/>
+        <text x="283" y="109" text-anchor="middle" class="sans" font-size="10.5" font-weight="800" fill="#2B2420">#1</text>
+      </g>
+      <g class="ticket-token">
+        <rect x="266" y="231" width="34" height="20" rx="5" fill="#F2B632" stroke="#2B2420" stroke-width="1.5"/>
+        <text x="283" y="245" text-anchor="middle" class="sans" font-size="10.5" font-weight="800" fill="#2B2420">#2</text>
+      </g>
+    </g>
+
+    <!-- COLUMN 2: PARALLEL WORKERS -->
+    <g>
+      <!-- Cook #1 -->
+      <rect x="348" y="46" width="260" height="118" rx="14" fill="#FFFDF7" stroke="#2B2420" stroke-width="2"/>
+      <path d="M348 60 a14 14 0 0 1 14 -14 h232 a14 14 0 0 1 14 14 v22 h-260 z" fill="#2F6F4E"/>
+      <text x="362" y="68" class="sans" font-size="11.5" font-weight="800" letter-spacing="0.4" fill="#FFFDF7">COOK #1 · worktree</text>
+      <rect x="530" y="54" width="66" height="20" rx="10" fill="#F2B632"/>
+      <text x="563" y="68" text-anchor="middle" class="sans" font-size="10.5" font-weight="800" fill="#2B2420">#1 high</text>
+      <text x="362" y="106" class="sans" font-size="12" font-weight="600" fill="#5A4A40">code + tests · disjoint files</text>
+      <line x1="364" y1="134" x2="556" y2="134" stroke="#E8D4B0" stroke-width="10" stroke-linecap="round"/>
+      <line x1="364" y1="134" x2="556" y2="134" stroke="#2F6F4E" stroke-width="10" stroke-linecap="round" stroke-dasharray="192" stroke-dashoffset="192" class="prog-1"/>
+      <circle cx="580" cy="134" r="11" fill="#E8D4B0"/>
+      <g class="badge-1">
+        <circle cx="580" cy="134" r="11" fill="#2F6F4E"/>
+        <path d="M575 134 l3.5 3.5 l6.5 -7" fill="none" stroke="#FFFDF7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Cook #2 -->
+      <rect x="348" y="182" width="260" height="118" rx="14" fill="#FFFDF7" stroke="#2B2420" stroke-width="2"/>
+      <path d="M348 196 a14 14 0 0 1 14 -14 h232 a14 14 0 0 1 14 14 v22 h-260 z" fill="#2F6F4E"/>
+      <text x="362" y="204" class="sans" font-size="11.5" font-weight="800" letter-spacing="0.4" fill="#FFFDF7">COOK #2 · worktree</text>
+      <rect x="530" y="190" width="66" height="20" rx="10" fill="#F2B632"/>
+      <text x="563" y="204" text-anchor="middle" class="sans" font-size="10.5" font-weight="800" fill="#2B2420">#2 med</text>
+      <text x="362" y="242" class="sans" font-size="12" font-weight="600" fill="#5A4A40">code + tests · disjoint files</text>
+      <line x1="364" y1="270" x2="556" y2="270" stroke="#E8D4B0" stroke-width="10" stroke-linecap="round"/>
+      <line x1="364" y1="270" x2="556" y2="270" stroke="#2F6F4E" stroke-width="10" stroke-linecap="round" stroke-dasharray="192" stroke-dashoffset="192" class="prog-2"/>
+      <circle cx="580" cy="270" r="11" fill="#E8D4B0"/>
+      <g class="badge-2">
+        <circle cx="580" cy="270" r="11" fill="#2F6F4E"/>
+        <path d="M575 270 l3.5 3.5 l6.5 -7" fill="none" stroke="#FFFDF7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <text x="478" y="330" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#5A4A40">1 writer per task · warm reuse for related follow-ups</text>
+    </g>
+
+    <!-- CONNECTORS 2 -> 3 -->
+    <g>
+      <line x1="608" y1="105" x2="686" y2="105" stroke="#5A4A40" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow-ink)"/>
+      <line x1="608" y1="241" x2="686" y2="241" stroke="#5A4A40" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow-ink)"/>
+
+      <g class="diff-token">
+        <rect x="610" y="95" width="38" height="20" rx="5" fill="#2F6F4E" stroke="#2B2420" stroke-width="1.5"/>
+        <text x="629" y="109" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#FFFDF7">diff</text>
+      </g>
+      <g class="diff-token">
+        <rect x="610" y="231" width="38" height="20" rx="5" fill="#2F6F4E" stroke="#2B2420" stroke-width="1.5"/>
+        <text x="629" y="245" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#FFFDF7">diff</text>
+      </g>
+    </g>
+
+    <!-- COLUMN 3: MAIN AGENT (Verify & Close) -->
+    <g>
+      <rect x="692" y="42" width="236" height="266" rx="14" fill="#FFFDF7" stroke="#2B2420" stroke-width="2"/>
+      <path d="M692 56 a14 14 0 0 1 14 -14 h208 a14 14 0 0 1 14 14 v24 h-236 z" fill="#D8392B"/>
+      <text x="706" y="66" class="sans" font-size="11" font-weight="800" letter-spacing="0.6" fill="#FFFDF7">MAIN AGENT</text>
+      <rect x="814" y="51" width="102" height="20" rx="10" fill="#FFFDF7"/>
+      <text x="865" y="65" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#D8392B">Verify &amp; Close</text>
+
+      <!-- Checklist row 1 -->
+      <circle cx="718" cy="108" r="9" fill="#FFF1D6" stroke="#D9C39E" stroke-width="1.5"/>
+      <g class="rc-1">
+        <circle cx="718" cy="108" r="9" fill="#2F6F4E"/>
+        <path d="M714 108 l2.8 2.8 l5.2 -5.6" fill="none" stroke="#FFFDF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="735" y="112" class="sans" font-size="11.5" font-weight="600" fill="#2B2420">Read full diff + new files</text>
+
+      <!-- Checklist row 2 -->
+      <circle cx="718" cy="145" r="9" fill="#FFF1D6" stroke="#D9C39E" stroke-width="1.5"/>
+      <g class="rc-2">
+        <circle cx="718" cy="145" r="9" fill="#2F6F4E"/>
+        <path d="M714 145 l2.8 2.8 l5.2 -5.6" fill="none" stroke="#FFFDF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="735" y="149" class="sans" font-size="11.5" font-weight="600" fill="#2B2420">Run real test &amp; lint gates</text>
+
+      <!-- Checklist row 3 -->
+      <circle cx="718" cy="182" r="9" fill="#FFF1D6" stroke="#D9C39E" stroke-width="1.5"/>
+      <g class="rc-3">
+        <circle cx="718" cy="182" r="9" fill="#2F6F4E"/>
+        <path d="M714 182 l2.8 2.8 l5.2 -5.6" fill="none" stroke="#FFFDF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="735" y="186" class="sans" font-size="11.5" font-weight="600" fill="#2B2420">Fresh review (if required)</text>
+
+      <!-- Checklist row 4 -->
+      <circle cx="718" cy="219" r="9" fill="#FFF1D6" stroke="#D9C39E" stroke-width="1.5"/>
+      <g class="rc-4">
+        <circle cx="718" cy="219" r="9" fill="#2F6F4E"/>
+        <path d="M714 219 l2.8 2.8 l5.2 -5.6" fill="none" stroke="#FFFDF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="735" y="223" class="sans" font-size="11.5" font-weight="600" fill="#2B2420">Update state &amp; close</text>
+
+      <!-- Bottom VERIFIED stamp -->
+      <rect x="706" y="254" width="208" height="36" rx="10" fill="#EBF5EE" stroke="#2F6F4E" stroke-width="1.5"/>
+      <text x="810" y="277" text-anchor="middle" class="sans" font-size="12.5" font-weight="800" letter-spacing="0.8" fill="#2F6F4E">VERIFIED ✓</text>
+      <g class="verified-active">
+        <rect x="706" y="254" width="208" height="36" rx="10" fill="#2F6F4E" stroke="#2B2420" stroke-width="1.5"/>
+        <text x="810" y="277" text-anchor="middle" class="sans" font-size="12.5" font-weight="800" letter-spacing="0.8" fill="#FFFDF7">VERIFIED ✓</text>
+      </g>
+    </g>
+
+    <!-- Outer rounded border -->
+    <rect x="1" y="1" width="958" height="358" rx="23" fill="none" stroke="#E8D4B0" stroke-width="2"/>
+  </g>
+</svg>
