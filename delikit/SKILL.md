@@ -104,6 +104,12 @@ briefs).
 Gate outputs observed after the final edit and `git status` vs Step 1 baseline
 showing only task files. Report changed files, each worker's role/tier/model
 (and whether reused), check results, open-rule readings, and unverified items.
+End with one plain line — judging only from this task and the next entry
+already in the plan/state file (read no extra files): `Next (<task>): continue
+in this chat — <reason>` (same files/area and chat is light) or `Next (<task>):
+start a new chat (or /clear) — <reason>` (unrelated area or heavy diffs/repairs;
+if no next task is queued, note whether this chat is light enough to continue
+or heavy enough to clear).
 
 ## Common mistakes
 
