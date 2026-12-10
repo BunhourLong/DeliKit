@@ -174,7 +174,7 @@ check that the change works, not as a result. The skill was rewritten to one
 writer per task with no challenger, case list or sizing, and review only where
 instructions or the project require it. The same plan was run with it; the
 prompt and the checks are in
-[../../delikit/tests/scenarios.md](../../delikit/tests/scenarios.md).
+[../../skills/delikit/tests/scenarios.md](../../skills/delikit/tests/scenarios.md).
 
 | Run | Held-out (96) | Seconds | Subagents |
 | --- | --- | --- | --- |

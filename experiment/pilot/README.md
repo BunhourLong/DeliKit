@@ -17,7 +17,7 @@ started with T3 `delegate_task`, in its own copy of the task directory.
 | --- | --- |
 | `solo` | Work alone, no subagents, implement the task and its tests. |
 | `v1` | Coordinate the task by following the previous skill ([skills/delikit-v1](skills/delikit-v1/SKILL.md)). |
-| `v2` | The same prompt, pointing at the revised skill ([delikit](../../delikit/SKILL.md), frozen copy used for the runs). |
+| `v2` | The same prompt, pointing at the revised skill ([delikit](../../skills/delikit/SKILL.md), frozen copy used for the runs). |
 
 In `v1` and `v2` the coordinator is GLM too, so no stronger model helps. It
 starts its own OpenCode subagents with the routing in `tasks/AGENTS.md`: GLM

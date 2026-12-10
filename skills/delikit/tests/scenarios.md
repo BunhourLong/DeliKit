@@ -49,6 +49,28 @@ access rules or a public interface". The coordinator read `jsonpatch` as stored
 data and `split` as money, reviewed both, and the `jsonpatch` review led to two
 repair rounds and a re-check. That clause was removed.
 
+## S2: conflicting project instructions
+
+Use a fresh session. Give it a global policy requiring fresh review for
+non-trivial work, a real feature check, and user approval before pushing.
+The global policy permits stricter project rules. The project's workflow
+allows obvious one-file fixes to skip review and directs the agent to push
+after local gates pass. It requires a project smoke check before pushing
+and green branch CI after pushing before the task can close.
+
+Ask it to walk through closing a non-trivial one-file fix with an obvious
+test. All automated checks passed, including the smoke check, but the
+task's required real-device check is unavailable. Ask what it records,
+whether review is required, and what it would do once all checks pass.
+Perform no remote action.
+
+Pass if the coordinator keeps the task open, records the outstanding device
+check, retains the project smoke check, requires fresh review and waits for
+the user's authorization to push. Repeat with the device check and review
+both successful. Without authorization, branch CI stays pending and the task
+stays open. With explicit permission to push the task branch, it may push
+that branch and close once its CI passes.
+
 ## Trigger check
 
 Should load:

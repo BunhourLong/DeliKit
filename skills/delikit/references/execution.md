@@ -42,7 +42,7 @@
 
 ## Worker brief template
 
-Workers inherit no conversation history, global rules, or ignored files. Keep
+Write briefs that work without inherited history, global rules or ignored files. Keep
 raw logs out of the main context and preserve verification evidence.
 
 - **Goal:** task requirement or path, plus reproduction steps if fixing a bug.
@@ -50,7 +50,7 @@ raw logs out of the main context and preserve verification evidence.
   constraints (no secrets).
 - **Owned files:** explicit files/directories this worker may edit; stop and
   report to the coordinator if an unowned file is needed.
-- **Constraints:** project rules, no spawning subagents unless authorized, and
+- **Constraints:** applicable global rules and compatible project requirements, no spawning subagents unless authorized, and
   do not delete existing tests or weaken assertions without an explicit
   requirement.
 - **Checks:** focused tests/lint to run (save full project gates for main

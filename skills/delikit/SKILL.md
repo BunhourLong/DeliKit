@@ -11,8 +11,10 @@ and the main session checks it. Extra challengers and repair loops matched solo
 pass rates at 4–5x runtime in tests, so extra agents need an explicit rule or
 user reason.
 
-**Precedence:** prompt/flags > project rules (`.claude/run-task.md`,
-`AGENTS.md`, `CLAUDE.md`) > `~/.agents/routing.md` > this skill.
+Apply the user's explicit instructions and flags for this run. Read the user's
+global `~/.agents/AGENTS.md` when present and accessible. Follow its rules for
+project overrides throughout discovery, dispatch, review and close. Within
+those limits, project settings take precedence over routing defaults and this skill.
 
 ## Ask first
 
@@ -61,8 +63,8 @@ briefs).
    switches, or noisy threads; reuse a warm writer (if supported, or `--reuse`)
    only for sequential follow-ups/repairs on the same model and files/subsystem.
    Check: each worker owns one task and disjoint files.
-3. **Route.** Resolve roles/options via prompt/flags → project overrides
-   (`.claude/run-task.md` or project instructions) → `~/.agents/routing.md`.
+3. **Route.** Resolve roles and options using the precedence above and the
+   project overrides allowed by the user's global routing policy.
    Resolve tiers via `--tier` → label → high-risk list (`high`) → `medium` (or
    routing's default). Ask for gaps before dispatch. Verify host capability;
    honor only explicitly authorized fallbacks (e.g. offline local hosts), else
@@ -73,15 +75,18 @@ briefs).
    ([references/execution.md](references/execution.md)); if a project mandates a
    script, report and ask. Prefer worktrees for parallel writers; in shared
    checkouts, assign disjoint files and focused checks, saving full gates for
-   the main session. Each brief stands alone (no inherited history or global
-   rules): task, constraints, owned files (stop/report if unowned files are
+   the main session. Each brief stands alone: task, applicable global rules
+   and compatible project constraints, owned files (stop/report if unowned files are
    needed), no subagent spawning, no deleting/weakening existing tests without
    cause, bug reproduction, checks, compact return, no secrets. Check: workers
    are running or reported unstartable.
 5. **Check the result yourself.** Integrate worktrees if isolated. Read the full
    diff vs Step 1 baseline, new files included, against the task (not the
    worker's summary). Reject deleted tests or weakened assertions without cause.
-   Run all gates after the final edit (unrunnable is not a pass). Fix trivial
+   Run all gates after the final edit. Exercise the changed behavior through
+   its normal entry point and record the observed result. For docs or other
+   artifacts, check the result directly. If a required check is blocked or
+   inconclusive, record it and leave the task open. Fix trivial
    1-line defects directly and re-run gates; send larger defects to the writer
    (warm session if supported, else fresh writer on that model with diff and
    failing input). Check: every gate passed after the final edit.
@@ -95,9 +100,11 @@ briefs).
    only if required. Stop after the project's repair limit, else two failed
    rounds, and report blockers. Check: findings resolved or justified, or
    review skipped/not required.
-7. **Close.** Update task, state, and notes files per project rules. Follow Git
-   policy (never stage unrelated changes; commit/push only when authorized),
-   then stop. Check: state reflects completion and next task, or none exists.
+7. **Close.** Keep the task open while a required check, review or approval is
+   outstanding. Record what remains in the project state or report. Follow
+   the applicable Git policy and stage only task changes. If completion depends
+   on remote CI, verify it after an authorized push. Mark the task complete
+   and update the next task only when its completion conditions are met.
 
 ## Verify
 

@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>One writer per task. Your main agent checks the result.</strong><br>
-  An agent skill for turning your project's task list into finished, verified work.
+  A pure Markdown skill pack from project kickoff and task specs through verified execution.
 </p>
 
 <p align="center">
@@ -13,16 +13,18 @@
   <a href="#how-it-works">How it works</a> ·
   <a href="#settings-optional">Settings</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
-  <a href="delikit/SKILL.md">Read the skill</a>
+  <a href="skills/delikit/SKILL.md">Read the skills</a>
 </p>
 
 ---
 
-Delikit is a pure Markdown skill — no runtime, background service, or
-dependencies — that lets your main model plan and verify while routed worker
-models write code in parallel, closing every task through your project's real
-checks and Git rules. Bring a `PLAN.md`, `TODO.md`, `docs/tasks/`, state file,
-or just a task you type.
+DeliKit is a three-skill pure Markdown pack — no runtime, background service, or
+dependencies — covering [`kickoff`](skills/kickoff/SKILL.md),
+[`new-task`](skills/new-task/SKILL.md), and [`delikit`](skills/delikit/SKILL.md).
+Your main model plans and verifies while routed worker models write code in
+parallel, closing every task through your project's real checks and Git rules.
+Bring a `PLAN.md`, `TODO.md`, `docs/tasks/`, state file, or start fresh with
+`kickoff`.
 
 <p align="center">
   <img src="assets/delikit-flow.svg" alt="Delikit workflow: main agent scopes and routes tasks to parallel isolated workers, then checks the full diff, runs gates, and closes each task." width="960">
@@ -31,18 +33,35 @@ or just a task you type.
 ## Install
 
 ```sh
+npx skills add BunhourLong/DeliKit
+```
+
+Pass `--skill delikit` (or `kickoff`, `new-task`) to install a single skill, or
+clone and run `install.sh`:
+
+```sh
 git clone https://github.com/BunhourLong/DeliKit.git
 cd DeliKit
 sh install.sh
 ```
 
-`install.sh` symlinks `delikit/` into every host folder it finds
-(`~/.claude/skills`, `~/.codex/skills`, `~/.config/opencode/skills`,
-`~/.agents/skills`) without overwriting existing skills, so `git pull` updates
-every host at once. Start a new session after installing. On Windows, or without
-the script, copy `delikit/` into your host's skills folder.
+`install.sh` symlinks every skill under `skills/` (`delikit`, `kickoff`,
+`new-task`) into each host folder it finds (`~/.claude/skills`,
+`~/.codex/skills`, `~/.config/opencode/skills`, `~/.agents/skills`,
+`~/.gemini/skills`, and T3 Code Antigravity) without overwriting existing
+skills, and updates legacy top-level `delikit/` links cleanly so `git pull`
+updates every host at once. Start a new session after installing. On Windows, or
+without the script, copy `skills/*` into your host's skills folder.
 
 ## Use
+
+### Included skills
+
+| Skill | Purpose |
+| --- | --- |
+| [`kickoff`](skills/kickoff/SKILL.md) | Turn a rough idea into `AGENTS.md`, `CLAUDE.md`, `plan/spec.md`, `plan/PLAN.md`, and detailed `plan/tasks/` files. |
+| [`new-task`](skills/new-task/SKILL.md) | Turn a feature idea or UI request into a goal-driven, research-backed task file in an existing plan. |
+| [`delikit`](skills/delikit/SKILL.md) | Execute tasks from the plan with routed workers, full diff inspection, gates, and fresh-context review. |
 
 Type these to your agent, not a shell (`/delikit ...` in Claude Code,
 `$delikit ...` in Codex, or plain English such as *"use Delikit to do the next
@@ -56,6 +75,22 @@ task in the plan"*):
 | `delikit resume` | Picks up an interrupted or blocked task from recorded state. |
 | `delikit init` | Scaffolds per-project `.claude/run-task.md` overrides (after approval). |
 | `delikit init --global` | Scaffolds `~/.agents/routing.md` once for all projects. |
+
+### Optional companion skills
+
+DeliKit works standalone with zero required third-party skills. Some skills
+automatically pair with an optional companion skill if it is already installed
+in your host — for example, `kickoff` uses an interactive interview or grilling
+skill such as [`grilling` / `grill-me`](https://github.com/mattpocock/skills)
+when already present in your loaded skill list, and falls back to its built-in
+grilling loop without probing disk or wasting tokens when none is installed.
+
+DeliKit skills never install third-party skills without asking. To add an
+optional companion skill yourself, install it explicitly:
+
+```sh
+npx skills add mattpocock/skills --skill grilling
+```
 
 For example:
 
@@ -99,14 +134,14 @@ For example:
 2. **Choose workers.** One writer per task; parallelize only disjoint tasks with
    settled interfaces; reuse warm writers only on related sequential follow-ups
    on the same model and files.
-3. **Route.** Resolve roles and tiers (`prompt/flags > project > global`), ask
+3. **Route.** Resolve roles and tiers using the precedence below, ask
    once for missing roles, and verify host support without silently swapping
    unavailable models (`--dry-run` stops here).
 4. **Dispatch.** Start workers via the host's native subagent tool with a
    standalone brief (no inherited history/global rules, owned files only,
    existing tests protected).
 5. **Check.** Integrate worktrees, read the complete diff including new files,
-   reject weakened tests, and run every gate in the main session.
+   reject weakened tests, run every gate and exercise the changed behavior.
 6. **Review.** Only when required by `--review`, user/global/project rules, or
    the high-risk list: one fresh-context reviewer on the frozen diff including
    new files.
@@ -117,7 +152,7 @@ For example:
 
 ## Settings (optional)
 
-**Precedence:** `flags/prompt > project rules (.claude/run-task.md, AGENTS.md, CLAUDE.md) > ~/.agents/routing.md > skill defaults`.
+Apply the user's instructions and flags for this run. When present, the user's global `~/.agents/AGENTS.md` defines which project overrides are allowed. Within those limits, project settings take precedence over routing defaults and skill defaults.
 
 Run `delikit init --global` once to create `~/.agents/routing.md` so every repo
 inherits your default models and tiers without committing or `.gitignore`-ing
@@ -188,10 +223,12 @@ independent tasks, and uniform gate verification across multi-task plans.
 
 | Path | Contents |
 | --- | --- |
-| [`delikit/SKILL.md`](delikit/SKILL.md) | The skill. |
-| [`delikit/references/`](delikit/references/) | `run-task`, `split`, `resume`, `init --global`, and host execution notes. |
-| [`delikit/tests/scenarios.md`](delikit/tests/scenarios.md) | Baseline and trigger check scenarios. |
-| [`install.sh`](install.sh) | Links `delikit/` into every host found. |
+| [`skills/delikit/SKILL.md`](skills/delikit/SKILL.md) | The task execution skill (`run-task`, `split`, `resume`, `init`). |
+| [`skills/delikit/references/`](skills/delikit/references/) | `run-task`, `split`, `resume`, `init --global`, and host execution notes. |
+| [`skills/delikit/tests/scenarios.md`](skills/delikit/tests/scenarios.md) | Baseline and trigger check scenarios. |
+| [`skills/kickoff/`](skills/kickoff/) | New-project grilling, spec, plan, and initial task files. |
+| [`skills/new-task/`](skills/new-task/) | Goal-driven, research-backed task writer for existing plans. |
+| [`install.sh`](install.sh) | Links `skills/*` into every host found. |
 | [`experiment/`](experiment/) | Historical benchmarks, tasks, hidden suites, and scoring scripts. |
 | [`assets/`](assets/) | Mascot banner, logo, social preview, and animated [`delikit-flow.svg`](assets/delikit-flow.svg). |
 
@@ -201,7 +238,7 @@ independent tasks, and uniform gate verification across multi-task plans.
 
 Issues and PRs are welcome — especially compatibility reports from hosts beyond
 T3 Code. If you edit the skill, run the scenario in
-[`delikit/tests/scenarios.md`](delikit/tests/scenarios.md) (scoring requires
+[`skills/delikit/tests/scenarios.md`](skills/delikit/tests/scenarios.md) (scoring requires
 Python 3) and include your results; any change adding another agent needs a
 measured gain. Released under the [MIT License](LICENSE).
 

@@ -14,7 +14,7 @@ skill versions that were measured. In those folders "the current skill" means
 the version at the time of the test, kept as `pilot/skills/delikit-v1/` and
 `hard/delikit-v3-frozen/`; their frontmatter names were changed afterwards so
 skill tools do not load them as `delikit`. The live skill is in
-[../delikit/](../delikit/SKILL.md).
+[../skills/delikit/](../skills/delikit/SKILL.md).
 
 The `AGENTS.md` files inside these folders are fixtures given to the test runs.
 They apply only to those runs, not to work on this repository.
