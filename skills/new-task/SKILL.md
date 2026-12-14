@@ -10,7 +10,7 @@ Turn the user's rough request into a self-contained Markdown task file a fresh a
 ## 1. Inspect and research first
 
 1. Find the active queue from `AGENTS.md`, `CLAUDE.md`, `.claude/run-task.md`, or `plan/PLAN.md`. Read one nearby task to match the project's ID, filename, status, and dependency conventions. If no queue exists yet, create `plan/PLAN.md` (`Next: 01` and a `| # | Task | Tier | Depends | Status |` table) and `plan/tasks/NN-name.md`.
-2. Inspect relevant code, existing architecture decisions (`plan/spec.md`), and real check commands (test, lint, typecheck, build), using a routed read-only research worker when global routing requires it.
+2. Inspect relevant code, existing architecture decisions (`plan/spec.md`), and real check commands (test, lint, typecheck, build), using a routed read-only research worker when global routing requires it. Capture the exact `path:line` anchors the executor should read first.
 3. Research unfamiliar libraries, APIs, platform limits, or interaction patterns before writing the brief. Verify facts instead of guessing, and record sources as `<url> — fact taken, date` in `## Context`.
 4. Ask a focused question only when a missing answer materially changes the goal or safe scope. Record minor choices as `(assumed)` where used.
 
@@ -33,7 +33,10 @@ Tier: low|medium|high · Depends: <IDs|none> · UI: yes, the user reviews it (om
 What the user can do when this is done.
 
 ## Context
-Only what a fresh agent needs and cannot find fast: relevant files, architecture decisions (link spec/docs), traps, and verified research (`<url> — fact taken, date`).
+Read first:
+- `path:line` or `plan/spec.md#section` — why the executor needs it
+
+Traps and verified research (`<url> — fact taken, date`), only what a fresh agent cannot find fast.
 
 ## Expected result
 Exact observable behavior on screen, in data, or in CLI/API output, item by item.
@@ -46,10 +49,17 @@ Short, and only where order matters.
 - [ ] project gates pass (<exact lint/typecheck/build commands>)
 - [ ] real check: do X through the normal entry point, see Y (UI: screenshot/walkthrough for user review)
 
+## Owned files
+Explicit files or directories the executor may create or edit.
+
 ## Out of scope
 
 ## Notes
-Filled in by the agent that does the task.
+Filled in by the agent that does the task:
+- Baseline HEAD:
+- Reproduction / observations:
+- Decisions / deviations:
+- Checks run (exact commands and results):
 ```
 
 Tier: `high` for auth, money movement, data loss, migrations/existing data changes, or security; `low` for small mechanical work; else `medium`.
@@ -59,5 +69,5 @@ For a design exploration task, replace the automated-test checkbox in `## Done w
 ## 4. Link and verify
 
 1. Link the brief from the active queue using its existing convention. Preserve unrelated entries, completion statuses, and `Next:` unless the user asked to reprioritize or the queue was empty.
-2. Check before stopping: queue link resolves to the file, IDs and dependencies are valid, `Expected result` and `Done when` are concrete, and no model names or unfilled `<...>` placeholders remain.
+2. Check before stopping: queue link resolves to the file, IDs and dependencies are valid, `Read first`, `Owned files`, `Expected result`, and `Done when` are concrete, and no model names or unfilled `<...>` placeholders remain.
 3. Report the task ID, file path, any `(assumed)` choices or open decisions, and the execution command (`delikit run-task <ID>`).

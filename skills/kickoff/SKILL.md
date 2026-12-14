@@ -101,8 +101,11 @@ Tier: medium · Depends: 01, 02 · UI: yes, the user reviews it
 What the user can do when this is done.
 
 ## Context
-Only what a fresh agent needs and cannot find fast: decisions (link spec.md
-sections), files, traps. Sources as `<url> — fact taken, date`.
+Read first:
+- `plan/spec.md#section` — decision that shapes this task
+- `path/to/file` — existing pattern or interface to match
+
+Traps and sources (`<url> — fact taken, date`), only what a fresh agent cannot find fast.
 
 ## Expected result
 What is true on screen or in the data, exact and item by item. For UI:
@@ -121,16 +124,23 @@ Short, and only where order matters.
 - [ ] real check: do X in the running app, see Y (UI: screenshot at phone and
       desktop width, shown to the user)
 
+## Owned files
+Files or directories this task may create or edit (keeps parallel tasks disjoint).
+
 ## Out of scope
 
 ## Notes
-Filled in by the agent that does the task.
+Filled in by the agent that does the task:
+- Baseline HEAD:
+- Reproduction / observations:
+- Decisions / deviations:
+- Checks run (exact commands and results):
 ```
 
 ## 4. Check, then stop
 
 Check: every `PLAN.md` link opens a file and every task file has a row; each task
-file has Expected result and Done when; no model name or unfilled `<...>` placeholder anywhere.
+file has Read first, Owned files, Expected result, and Done when; no model name or unfilled `<...>` placeholder anywhere.
 
 Then show the plan table and anything you assumed, and end with:
 `Next: start a new chat and run delikit run-task 01`.

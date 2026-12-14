@@ -75,11 +75,13 @@ briefs).
    ([references/execution.md](references/execution.md)); if a project mandates a
    script, report and ask. Prefer worktrees for parallel writers; in shared
    checkouts, assign disjoint files and focused checks, saving full gates for
-   the main session. Each brief stands alone: task, applicable global rules
-   and compatible project constraints, owned files (stop/report if unowned files are
-   needed), no subagent spawning, no deleting/weakening existing tests without
-   cause, bug reproduction, checks, compact return, no secrets. Check: workers
-   are running or reported unstartable.
+   the main session. Each brief stands alone: task (and task file path, if any),
+   applicable global rules and compatible project constraints, owned files
+   (stop/report if unowned files are needed), no subagent spawning, no
+   deleting/weakening existing tests without cause, bug reproduction, checks,
+   write evidence into the task file's `## Notes` (when a task file exists),
+   compact return, no secrets. Check: workers are running or reported
+   unstartable.
 5. **Check the result yourself.** Integrate worktrees if isolated. Read the full
    diff vs Step 1 baseline, new files included, against the task (not the
    worker's summary). Reject deleted tests or weakened assertions without cause.
@@ -94,8 +96,9 @@ briefs).
    the high-risk list (skip if `--no-review`). Never infer review from subject
    alone (tier selection is separate unless routing requires reviewing that
    tier). Start **one fresh-context reviewer** (never reuse a thread) on the
-   routed reviewer model with task text and complete frozen diff, including new
-   files. Verify findings against code (reproducing runtime defects) before
+   routed reviewer model with the task file (including `## Notes`) or task text
+   and the complete frozen diff, including new files. Verify findings against
+   code (reproducing runtime defects) before
    acting; confirmed defects get a regression test and writer fix. Re-review
    only if required. Stop after the project's repair limit, else two failed
    rounds, and report blockers. Check: findings resolved or justified, or

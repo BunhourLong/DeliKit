@@ -46,22 +46,26 @@ Write briefs that work without inherited history, global rules or ignored files.
 raw logs out of the main context and preserve verification evidence.
 
 - **Goal:** task requirement or path, plus reproduction steps if fixing a bug.
-- **Context:** relevant codebase notes, baseline `HEAD`, and non-ignored
-  constraints (no secrets).
-- **Owned files:** explicit files/directories this worker may edit; stop and
-  report to the coordinator if an unowned file is needed.
-- **Constraints:** applicable global rules and compatible project requirements, no spawning subagents unless authorized, and
-  do not delete existing tests or weaken assertions without an explicit
-  requirement.
+- **Context:** read-first files/sections (`path:line` and why), relevant
+  codebase notes, baseline `HEAD`, and non-ignored constraints (no secrets).
+- **Owned files:** explicit files/directories this worker may edit (from the
+  task file's `## Owned files` when present); stop and report to the
+  coordinator if an unowned file is needed.
+- **Constraints:** applicable global rules and compatible project requirements,
+  no spawning subagents unless authorized, and do not delete existing tests or
+  weaken assertions without an explicit requirement.
 - **Checks:** focused tests/lint to run (save full project gates for main
   session integration when sharing a checkout).
+- **Task notes:** when a task file exists, update its `## Notes` section
+  before returning (baseline `HEAD`, reproduction/observations, decisions or
+  deviations, and checks run with exact results).
 - **Return:** changed files, checks run with exact results, and any uncertainty
   or blockers (`path:line`).
 
 ## Review brief
 
 - Always dispatch in a fresh context on the routed reviewer model.
-- Include the task/acceptance criteria and the complete frozen diff **including
-  new untracked files** (or the exact starting baseline SHA plus new file
-  paths).
+- Include the task file (including `## Notes`) or acceptance criteria and the
+  complete frozen diff **including new untracked files** (or the exact starting
+  baseline SHA plus new file paths).
 - Verify each reported finding against the code before scheduling repairs.
