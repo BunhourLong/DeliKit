@@ -50,23 +50,35 @@ briefs).
 ## Steps
 
 1. **Scope.** Load named task(s), else next unblocked task. Record starting
-   `HEAD` SHA and `git status` (modified and untracked files). Check: outcome,
-   touched files, tier (if tiered), and gates are known.
+   `HEAD` SHA and `git status` (modified and untracked files). The task file is
+   the writer's only context, so it must settle the choices a writer would
+   otherwise guess (files, interfaces, exact user-visible text, tests to write
+   first). Settle a gap from the spec or code, or ask the user when the choice
+   is theirs, and write it into the task file before dispatch. Check: outcome,
+   touched files, tier (if tiered), gates, and the writer's choices are known.
 2. **Choose workers.** One writer per task, given the whole task. Parallelize
    (within `--max-workers` and host limits) only disjoint tasks with settled
    interfaces. Keep trivial edits (docs, small non-risky config, renames,
    1-liners) in the main session, plus single tasks when `--writer self` or the
    routed writer equals the session model and isolation isn't needed. Add no
-   speculative scout, challenger, case list, or second reviewer; use a routed
-   lookup worker only when large search/triage would bloat main context.
+   speculative scout, challenger, case list, or second reviewer. Read the
+   task's named files and the code around the diff yourself; use a routed
+   lookup worker only for broad searches or long log/test triage, and open any
+   `path:line` it returns before relying on it.
    **Writer context:** start fresh for unrelated/parallel tasks, tier/model
    switches, or noisy threads; reuse a warm writer (if supported, or `--reuse`)
    only for sequential follow-ups/repairs on the same model and files/subsystem.
-   Check: each worker owns one task and disjoint files.
+   Answering a writer's `DECISION NEEDED` always continues that writer, even
+   under `--fresh`. Check: each worker owns one task and disjoint files.
 3. **Route.** Resolve roles and options using the precedence above and the
    project overrides allowed by the user's global routing policy.
    Resolve tiers via `--tier` → label → high-risk list (`high`) → `medium` (or
-   routing's default). Ask for gaps before dispatch. Verify host capability;
+   routing's default). Name any open work (debugging the task cannot predict,
+   such as native builds, toolchain errors or an unknown root cause) and apply
+   routing's rule for it; with no rule, give open work the next tier's writer
+   (ask if none is stronger), keeping writer and reviewer in different model
+   families. Spec-following against listed tests stays on the tier's writer.
+   Ask for gaps before dispatch. Verify host capability;
    honor only explicitly authorized fallbacks (e.g. offline local hosts), else
    report unavailable models without substituting. If `--dry-run`, print the
    dispatch plan and stop. Check: every worker has a verified provider, model,
@@ -80,11 +92,16 @@ briefs).
    (stop/report if unowned files are needed), no subagent spawning, no
    deleting/weakening existing tests without cause, bug reproduction, checks,
    write evidence into the task file's `## Notes` (when a task file exists),
-   compact return, no secrets. Check: workers are running or reported
-   unstartable.
+   stop with `DECISION NEEDED` instead of guessing a choice the task and spec
+   leave open, compact return, no secrets. When a writer returns
+   `DECISION NEEDED`, answer from the task, spec and code (ask the user when
+   the choice is theirs), record the answer in the task file, and continue the
+   same writer with the answer in the message (a worktree writer cannot see
+   your task-file edit; warm if supported, else fresh). Check: workers
+   are running or reported unstartable.
 5. **Check the result yourself.** Integrate worktrees if isolated. Read the full
-   diff vs Step 1 baseline, new files included, against the task (not the
-   worker's summary). Reject deleted tests or weakened assertions without cause.
+   diff vs Step 1 baseline and the code around it, new files included, against
+   the task (not the worker's summary). Reject deleted tests or weakened assertions without cause.
    Run all gates after the final edit. Exercise the changed behavior through
    its normal entry point and record the observed result. For docs or other
    artifacts, check the result directly. If a required check is blocked or
@@ -126,6 +143,10 @@ or heavy enough to clear).
 - Adding challengers, case lists, or second reviewers → 4–5x time, same score.
 - Splitting one task across writers → one writer per task; parallelize disjoint
   tasks only.
+- Letting a writer guess an open choice → it stops with `DECISION NEEDED`; the
+  answer goes into the task file.
+- Deciding from a lookup worker's summary → read the diff and named files
+  yourself; delegate only broad search and triage.
 - Inferring review from subject → review only when required; routing a reviewer
   is not a mandate.
 - Omitting new files from review diffs → pass untracked files with `git diff`.

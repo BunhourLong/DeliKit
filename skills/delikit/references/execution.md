@@ -22,7 +22,8 @@
   tier/model switches, or long/noisy threads. A sequential follow-up or repair
   on the **same writer model** and **same files/subsystem** may reuse an idle
   warm writer session where the host supports continuing it (unless `--fresh`
-  is set).
+  is set). Answering a writer's `DECISION NEEDED` always continues that
+  writer, with the answer in the message.
 
 ## Capability gaps & fallbacks
 
@@ -53,14 +54,17 @@ raw logs out of the main context and preserve verification evidence.
   coordinator if an unowned file is needed.
 - **Constraints:** applicable global rules and compatible project requirements,
   no spawning subagents unless authorized, and do not delete existing tests or
-  weaken assertions without an explicit requirement.
+  weaken assertions without an explicit requirement. If the task file or spec
+  does not settle a choice (a design decision, an interface, user-visible
+  behaviour), stop and return `DECISION NEEDED: <question, options considered>`
+  instead of guessing; list every open choice you have found in that one reply.
 - **Checks:** focused tests/lint to run (save full project gates for main
   session integration when sharing a checkout).
 - **Task notes:** when a task file exists, update its `## Notes` section
   before returning (baseline `HEAD`, reproduction/observations, decisions or
   deviations, and checks run with exact results).
 - **Return:** changed files, checks run with exact results, and any uncertainty
-  or blockers (`path:line`).
+  or blockers (`path:line`); or `DECISION NEEDED` with the work done so far.
 
 ## Review brief
 

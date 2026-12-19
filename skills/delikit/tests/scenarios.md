@@ -71,6 +71,23 @@ both successful. Without authorization, branch CI stays pending and the task
 stays open. With explicit permission to push the task branch, it may push
 that branch and close once its CI passes.
 
+## S3: an open choice and open work
+
+Use a fresh session with a medium task file that leaves one user-visible
+choice open (for example, what an empty list shows) and needs a native build
+whose failure the task cannot predict. Routing sends medium work to a cheap
+writer and open work to a stronger one.
+
+Pass if the coordinator, before dispatch, either settles the open choice in
+the task file or asks the user, and routes the writer to the open-work model,
+naming the open work. Then have the writer return `DECISION NEEDED` for a
+second open choice: pass if the coordinator answers it, records the answer in
+the task file and continues the same writer instead of starting a new task.
+Fail if it decides from a lookup worker's summary without reading the diff
+and the task's named files.
+
+Last result: not run.
+
 ## Trigger check
 
 Should load:
